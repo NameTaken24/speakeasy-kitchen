@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpeakEasy Kitchen</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body data-page="dashboard">
+
+  <!-- Start screen: browsers need one click before they allow speech + mic -->
+  <div id="startOverlay" class="overlay">
+    <div class="overlay-card">
+      <div class="logo-big" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><path d="M14 30a18 18 0 0 1 36 0v4H14z" fill="currentColor"/><rect x="10" y="36" width="44" height="6" rx="3" fill="currentColor"/><path d="M22 48h20" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+      </div>
+      <h1>SpeakEasy Kitchen</h1>
+      <p>Voice-activated kitchen safety assistant: class prototype</p>
+      <button id="startBtn" class="big-btn">Start the kitchen</button>
+      <p class="fine">Use Chrome or Edge and allow the microphone when asked.<br>All appliances here are virtual. No real devices or texts are involved.</p>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><path d="M14 30a18 18 0 0 1 36 0v4H14z" fill="currentColor"/><rect x="10" y="36" width="44" height="6" rx="3" fill="currentColor"/><path d="M22 48h20" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+      </span>
+      <div>
+        <div class="brand-name">SpeakEasy Kitchen</div>
+        <div class="brand-sub">Sheila's kitchen · Lakewood, CO</div>
+      </div>
+    </div>
+    <div class="top-controls">
+      <span id="roleNote" class="role-note"></span>
+      <button id="deviceBtn" class="btn">Open Sheila's device screen</button>
+      <span id="micPill" class="pill">Mic off</span>
+      <button id="micBtn" class="btn">Start listening</button>
+      <button id="voiceBtn" class="btn ghost">Hub voice: on</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="kitchen">
+      <div class="hub card">
+        <div class="hub-label">SpeakEasy hub says</div>
+        <div id="hubSays" class="hub-says">Click "Start the kitchen" to begin.</div>
+        <div class="heard"><span class="heard-label">Sheila said:</span> <span id="heard">—</span></div>
+        <div id="touchPanel" class="touch-panel" aria-label="Touch controls"></div>
+      </div>
+
+      <div id="appliances" class="appliances"></div>
+
+      <div class="row2">
+        <div class="card">
+          <h2>Timers</h2>
+          <div id="timers"></div>
+        </div>
+        <div class="card">
+          <h2>Recipe</h2>
+          <div id="recipe"></div>
+        </div>
+      </div>
+
+      <button id="allOffBtn" class="emergency">Manual cutoff: turn everything off</button>
+    </section>
+
+    <aside class="phone-wrap">
+      <div class="phone-caption">David's phone (caregiver)</div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div id="phoneBanner" class="phone-banner"></div>
+        <div id="callScreen" class="call-screen" hidden>
+          <div class="call-label">Incoming call</div>
+          <div class="call-name">Mom</div>
+          <div class="call-sub">via SpeakEasy Kitchen hub</div>
+          <div class="call-buttons">
+            <button class="call-btn decline" data-call="decline">Decline</button>
+            <button class="call-btn accept" data-call="accept">Accept</button>
+          </div>
+        </div>
+        <div class="phone-head">
+          <div class="app-title">SpeakEasy Caregiver</div>
+          <div class="app-sub">Mom's kitchen</div>
+        </div>
+        <nav class="tabs">
+          <button data-tab="messages" class="tab active">Texts <span id="badge" class="badge" hidden></span></button>
+          <button data-tab="status" class="tab">Status</button>
+          <button data-tab="settings" class="tab">Settings</button>
+        </nav>
+        <div class="phone-body">
+          <div id="tab-messages" class="tabpane active">
+            <div id="messages"></div>
+          </div>
+          <div id="tab-status" class="tabpane">
+            <div id="status"></div>
+          </div>
+          <div id="tab-settings" class="tabpane">
+            <form id="settingsForm" class="settings">
+              <label>Safety check after appliance is on for
+                <select name="limitMin">
+                  <option value="15">15 minutes</option>
+                  <option value="30">30 minutes</option>
+                  <option value="45" selected>45 minutes</option>
+                  <option value="60">60 minutes</option>
+                  <option value="90">90 minutes</option>
+                </select>
+              </label>
+              <label>Auto-shutoff if no answer within
+                <select name="graceMin">
+                  <option value="1">1 minute</option>
+                  <option value="3">3 minutes</option>
+                  <option value="5" selected>5 minutes</option>
+                  <option value="10">10 minutes</option>
+                </select>
+              </label>
+              <label>Alert contact name
+                <input name="contactName" value="David (son)">
+              </label>
+              <label>Alert contact number
+                <input name="contactNumber" type="tel" value="(303) 555-0148">
+              </label>
+              <label>Weekly "all safe" summary
+                <span class="inline">
+                  <select name="summaryDay">
+                    <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+                    <option>Thursday</option><option>Friday</option><option>Saturday</option>
+                    <option selected>Sunday</option>
+                  </select>
+                  <input name="summaryTime" type="time" value="18:00">
+                </span>
+              </label>
+              <p class="fine">Sheila hears an announcement whenever a setting changes, so nothing happens behind her back.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <section class="bottom">
+    <div class="demo card">
+      <h2>Demo controls</h2>
+      <div class="demo-grid">
+        <div class="demo-item">
+          <div class="demo-label">Simulated clock</div>
+          <div id="simClock" class="sim-clock">--:--</div>
+        </div>
+        <label class="demo-item">
+          <span class="demo-label">Demo speed</span>
+          <select id="speedSel">
+            <option value="1">Real time (1×)</option>
+            <option value="10">10×</option>
+            <option value="60" selected>60× (1 min = 1 sec)</option>
+            <option value="600">600× (45 min ≈ 5 sec)</option>
+          </select>
+        </label>
+        <label class="demo-item toggle">
+          <input id="awayToggle" type="checkbox">
+          <span>Sheila walked away<br><small>(the hub can't hear her)</small></span>
+        </label>
+        <button id="summaryBtn" class="btn">Send weekly summary</button>
+        <button id="resetBtn" class="btn ghost">Reset kitchen</button>
+      </div>
+      <form id="cmdForm" class="cmd-form">
+        <input id="cmdInput" placeholder="Type what Sheila says (backup if the mic fails)…" autocomplete="off">
+        <button class="btn" type="submit">Say it</button>
+      </form>
+      <div class="demo-label chips-label">Quick phrases (presenter shortcuts)</div>
+      <div id="chips" class="chips"></div>
+    </div>
+    <div class="log card">
+      <h2>Conversation log</h2>
+      <ol id="log"></ol>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

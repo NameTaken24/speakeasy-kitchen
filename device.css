@@ -1,0 +1,64 @@
+/* Sheila's device screen: a dark, high-contrast panel like a real kitchen display. */
+body.device {
+  --bg: #0e1a28;
+  --card: #16283d;
+  --ink: #f4f7fb;
+  --muted: #a9b8cb;
+  --line: #24405f;
+  --brand: #7cc4ff;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 19px;
+  padding: 18px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.d-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.d-greeting { font-size: 22px; color: var(--muted); font-weight: 600; }
+.d-clock { font-size: 52px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+body.device .pill { font-size: 18px; padding: 8px 18px; background: #24405f; color: #fff; }
+body.device .pill.listening { background: var(--safe); }
+body.device .pill.speaking { background: var(--heat); }
+
+.d-hub { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px 22px; }
+body.device .hub-says { font-size: 32px; color: #fff; min-height: 2.4em; }
+body.device .heard { font-size: 18px; }
+
+/* Bigger touch targets on the device */
+body.device .tbtn { min-height: 76px; font-size: 24px; background: #24405f; color: #fff; }
+body.device .tbtn.primary { background: #2f74b5; }
+body.device .tbtn.yes, body.device .tbtn.keep { background: var(--safe); }
+body.device .tbtn.no, body.device .tbtn.off { background: var(--warn); }
+body.device .tbtn.alarm { background: var(--heat); }
+body.device .touch-prompt { color: var(--muted); font-size: 18px; }
+
+body.device .card { background: var(--card); border-color: var(--line); }
+body.device .halo { color: #fff; width: 132px; height: 132px; }
+body.device .a-name { font-size: 22px; }
+body.device .a-state { background: #163d2b; color: #5fe39b; font-size: 17px; }
+body.device .a-state.on { background: #4a1a14; color: #ff8a73; }
+body.device .a-state.heating { background: #4a3214; color: #ffbf73; }
+body.device .step-btn { width: 64px; height: 64px; font-size: 34px; background: transparent; color: #fff; border-color: #7cc4ff; }
+body.device .a-set { font-size: 22px; min-width: 0; flex: 1; }
+body.device .a-controls { gap: 6px; }
+body.device .power-btn { min-height: 70px; font-size: 24px; }
+body.device .bar { background: #24405f; }
+body.device .bar > span { background: #7cc4ff; }
+body.device .recipe-text { font-size: 22px; }
+body.device .emergency { background: transparent; color: #ff7b7b; border-color: #ff5a5a; font-size: 22px; padding: 18px; }
+body.device .emergency:active { background: var(--warn); color: #fff; }
+
+/* Start screen */
+.device-overlay { background: var(--bg); }
+.device-start {
+  width: 100%; height: 100%;
+  background: none; border: 0; color: #fff; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+}
+.device-start-icon { width: 110px; height: 110px; color: #7cc4ff; }
+.device-start-title { font-size: 46px; font-weight: 800; }
+.device-start-sub { font-size: 26px; color: var(--muted); animation: blink 2s infinite; }

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpeakEasy Kitchen Hub</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="device.css">
+</head>
+<body data-page="device" class="device">
+
+  <!-- One tap is needed so the browser allows the hub to speak and listen -->
+  <div id="startOverlay" class="overlay device-overlay">
+    <button id="startBtn" class="device-start">
+      <span class="device-start-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64"><path d="M14 30a18 18 0 0 1 36 0v4H14z" fill="currentColor"/><rect x="10" y="36" width="44" height="6" rx="3" fill="currentColor"/><path d="M22 48h20" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+      </span>
+      <span class="device-start-title">SpeakEasy Kitchen</span>
+      <span class="device-start-sub">Tap anywhere to start</span>
+    </button>
+  </div>
+
+  <header class="d-top">
+    <div>
+      <div id="deviceGreeting" class="d-greeting">Hello, Sheila</div>
+      <div id="deviceClock" class="d-clock">--:--</div>
+    </div>
+    <span id="micPill" class="pill">Mic off</span>
+  </header>
+
+  <section class="d-hub">
+    <div id="hubSays" class="hub-says">Tap the screen to start.</div>
+    <div class="heard"><span class="heard-label">You said:</span> <span id="heard">—</span></div>
+    <div id="touchPanel" class="touch-panel" aria-label="Touch controls"></div>
+  </section>
+
+  <section id="appliances" class="appliances"></section>
+
+  <section class="row2">
+    <div class="card">
+      <h2>Timers</h2>
+      <div id="timers"></div>
+    </div>
+    <div class="card">
+      <h2>Recipe</h2>
+      <div id="recipe"></div>
+    </div>
+  </section>
+
+  <button id="allOffBtn" class="emergency">Turn everything off</button>
+
+  <script src="app.js"></script>
+</body>
+</html>

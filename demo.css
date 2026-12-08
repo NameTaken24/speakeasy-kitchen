@@ -1,0 +1,84 @@
+/* Auto-playing demo (index.html?autoplay): video layout, scene cards, captions, tap ripples. */
+
+.video-mode .bottom,
+.video-mode #roleNote,
+.video-mode #deviceBtn,
+.video-mode #micBtn,
+.video-mode #voiceBtn { display: none !important; }
+
+/* Fit one 1920×1080 frame, even while a safety check adds its banner and buttons */
+html:has(.video-mode), .video-mode { overflow: hidden; }
+/* The video frame: exactly 1920x1080, pinned to the top-left whatever the window size */
+.video-mode { width: 1920px; height: 1080px; min-height: 0; position: relative; }
+.video-mode .demo-card, .video-mode .demo-caption { position: absolute; }
+.video-mode .layout { padding-top: 14px; }
+.video-mode .kitchen { gap: 12px; }
+.video-mode .card { padding: 12px 18px; }
+.video-mode .hub-says { font-size: 28px; margin: 4px 0 6px; min-height: 2.4em; }
+.video-mode .heard { margin-bottom: 8px; }
+.video-mode .halo { width: 100px; height: 100px; margin: 2px auto 6px; }
+.video-mode .halo svg { width: 50px; height: 50px; }
+.video-mode .a-controls { margin: 6px 0 6px; }
+.video-mode .emergency { padding: 9px; }
+
+/* Scene cards */
+.demo-card {
+  position: fixed; inset: 0; z-index: 60;
+  display: grid; place-items: center;
+  background: rgba(20, 28, 40, .78);
+  opacity: 0; pointer-events: none;
+  transition: opacity .45s ease;
+}
+.demo-card.show { opacity: 1; pointer-events: auto; }
+.demo-card-inner {
+  background: var(--card); border-radius: 28px;
+  padding: 48px 64px; max-width: 980px; text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+}
+.demo-card-kicker {
+  font-size: 18px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--heat);
+}
+.demo-card-title { font-size: 56px; font-weight: 800; color: var(--brand); margin: 6px 0 10px; line-height: 1.1; }
+.demo-card-sub { font-size: 24px; color: var(--muted); line-height: 1.4; }
+.demo-card .big-btn { margin-top: 28px; }
+
+/* Caption bar */
+.demo-caption {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
+  height: 96px; padding: 0 28px;
+  display: flex; align-items: center; gap: 22px;
+  background: #141c28; color: #fff;
+}
+.demo-scene {
+  flex: none; min-width: 300px;
+  font-size: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #9fc3dd;
+}
+.demo-line { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.demo-who {
+  flex: none; padding: 5px 14px; border-radius: 999px;
+  font-size: 15px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+}
+.demo-who[hidden] { display: none; }
+.demo-who.sheila { background: #8a4fc4; }
+.demo-who.hub { background: var(--brand); }
+.demo-text { font-size: 25px; line-height: 1.25; font-weight: 600; }
+.demo-text.note { font-style: italic; font-weight: 500; color: #d5dde8; }
+
+/* Tap ripple */
+.demo-tap {
+  position: fixed; z-index: 58; width: 70px; height: 70px; margin: -35px 0 0 -35px;
+  border-radius: 50%; background: rgba(138, 79, 196, .45); border: 4px solid #8a4fc4;
+  opacity: 0; pointer-events: none;
+}
+.demo-tap.go { animation: demo-tap .8s ease-out; }
+@keyframes demo-tap {
+  0% { opacity: 1; transform: scale(.4); }
+  60% { opacity: .9; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+.demo-pressed { transform: scale(.94); filter: brightness(.9); transition: transform .15s; }
+
+/* Draw the eye to David's phone */
+.phone { transition: box-shadow .4s ease; }
+.phone.demo-focus { box-shadow: 0 0 0 6px var(--heat), 0 0 40px rgba(240, 138, 36, .7); }
+.settings select.demo-changed { border: 2px solid var(--heat); background: #fff4e6; font-weight: 700; }
